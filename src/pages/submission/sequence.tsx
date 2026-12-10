@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
-import { Button, Group, Space, Text, Textarea, Title } from "@mantine/core";
+import {
+  Blockquote,
+  Button,
+  Group,
+  Space,
+  Text,
+  Textarea,
+  Title,
+} from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { SequenceViewer } from "../../components/sequenceviewer";
 import { useHashLocation } from "wouter/use-hash-location";
-import { NO_UNIPROT_QUERY } from "../../config.ts";
+import { NO_UNIPROT_QUERY, SUBMISSION_NOTE } from "../../config.ts";
 
 const UNIPROT_AC_REGEXP = RegExp(
   "^[OPQ][0-9][A-Z0-9]{3}[0-9]$|^[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2}$",
@@ -184,6 +192,11 @@ export const SequenceInput = ({ setTargetSeq }: SequenceInputProps) => {
       <Title order={4} c="blue">
         Enter your protein
       </Title>
+      {SUBMISSION_NOTE ? (
+        <Blockquote color="blue" iconSize={38} radius={0}>
+          {SUBMISSION_NOTE}
+        </Blockquote>
+      ) : null}
       <Textarea
         size="md"
         placeholder={

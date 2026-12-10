@@ -20,6 +20,7 @@ import { useBalance } from "../../api/backend.ts";
 import { useHashLocation } from "wouter/use-hash-location";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
 import { useAuth } from "../../auth";
+import { HIDE_BALANCE } from "../../config.ts";
 
 const links = [
   { link: "/", label: "evedesign", requiresLogin: false },
@@ -77,7 +78,7 @@ export const NavBar = () => {
       </Link>
     ));
 
-  const balanceBadge = balance.finished ? (
+  const balanceBadge = balance.finished && !HIDE_BALANCE ? (
     <Badge
       mr={10}
       variant={"dot"}
