@@ -9,3 +9,6 @@ export const HIDE_DNA_BUILDER =
 
 export const NO_UNIPROT_QUERY =
   import.meta.env.VITE_NO_UNIPROT_QUERY === "true";
+
+export const HIDE_BALANCE = import.meta.env.VITE_HIDE_BALANCE === "true";
+export const SUBMISSION_NOTE = import.meta.env.VITE_SUBMISSION_NOTE;

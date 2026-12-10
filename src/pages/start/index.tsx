@@ -153,33 +153,35 @@ export const StartPage = () => {
             >
               Preprint
             </Button>
-            <Menu shadow="md" width={200} position="bottom-start">
-              <Menu.Target>
-                <Button variant={"light"} size={"lg"}>
-                  View example results
-                </Button>
-              </Menu.Target>
-              <Menu.Dropdown>
-                <Menu.Item
-                  onClick={() => navigateToExample(EXAMPLE_DESIGN_JOB_URL)}
-                >
-                  <Text size={"md"}>Sequence generation</Text>
-                </Menu.Item>
-                <Menu.Item
-                  onClick={() => navigateToExample(EXAMPLE_SCAN_JOB_URL)}
-                >
-                  <Text size={"md"}>Mutational scanning</Text>
-                </Menu.Item>
-                {auth.user === null &&
-                auth.password &&
-                PUBLIC_ACCOUNT_EMAIL &&
-                PUBLIC_ACCOUNT_PW ? (
-                  <Menu.Label>
-                    You will be logged in with public access account
-                  </Menu.Label>
-                ) : null}
-              </Menu.Dropdown>
-            </Menu>
+            {PUBLIC_ACCOUNT_EMAIL ? (
+              <Menu shadow="md" width={200} position="bottom-start">
+                <Menu.Target>
+                  <Button variant={"light"} size={"lg"}>
+                    View example results
+                  </Button>
+                </Menu.Target>
+                <Menu.Dropdown>
+                  <Menu.Item
+                    onClick={() => navigateToExample(EXAMPLE_DESIGN_JOB_URL)}
+                  >
+                    <Text size={"md"}>Sequence generation</Text>
+                  </Menu.Item>
+                  <Menu.Item
+                    onClick={() => navigateToExample(EXAMPLE_SCAN_JOB_URL)}
+                  >
+                    <Text size={"md"}>Mutational scanning</Text>
+                  </Menu.Item>
+                  {auth.user === null &&
+                  auth.password &&
+                  PUBLIC_ACCOUNT_EMAIL &&
+                  PUBLIC_ACCOUNT_PW ? (
+                    <Menu.Label>
+                      You will be logged in with public access account
+                    </Menu.Label>
+                  ) : null}
+                </Menu.Dropdown>
+              </Menu>
+            ) : null}
             <Button component={Link} to="/submit" size={"lg"}>
               Create designs
             </Button>
