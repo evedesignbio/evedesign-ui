@@ -124,6 +124,18 @@ Evolutionary sequences related to the target sequence are identified using the M
 
 3D structures from the PDB and predicted structure models from AFDB are identified using the FoldSeek server with a predicted 3Di string for the target sequence.
 
+### Can I use my own multiple sequence alignment?
+
+Yes. On the submission page, follow the "Upload your own alignment instead" link below the protein input field and supply your alignment in FASTA, A2M or A3M format. This is useful if you want full control over which sequences enter the evolutionary model, for example when you have a curated family alignment ow when you work with sequences that are not covered well by the automatic search.
+
+A few points to keep in mind:
+
+1. The first sequence in the file is interpreted as your target protein, and all alignment columns are defined relative to it. It therefore replaces anything entered in the protein input field; remove the alignment again to go back to entering a sequence. Columns that are gapped in the first sequence are treated as insertions.
+2. All sequences must have the same number of alignment columns (insertions excluded), and all sequences must consist of amino acid characters, gaps ("-" or "." in insert columns) and lower-case insertions only.
+3. You can still restrict the model to a subregion of your target sequence; the alignment is then restricted to the corresponding columns, insertions are removed, and sequences that do not cover the selected region are dropped.
+4. Taxonomy information is not available for uploaded alignments, so the TaxoView filter is disabled. Pre-filter your alignment before uploading it if you want to limit which sequences are used.
+5. 3D structures are still gathered automatically with FoldSeek based on your target sequence.
+
 ## Analyzing the results
 
 ### What do the scores mean and how do I compare designs relative to each other?

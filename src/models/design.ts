@@ -124,7 +124,8 @@ export interface LabeledInstanceDatasetSpec {
 }
 
 export interface JobSpecMetadata {
-  msa_search_job_id: string;
+  // null if the user supplied their own alignment instead of running a search
+  msa_search_job_id: string | null;
   structure_search_job_id: string;
   structure_search_result: StructureAlignment[];
 }
