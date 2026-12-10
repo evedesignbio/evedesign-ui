@@ -1,4 +1,9 @@
-import { useMutation, useQuery, UseQueryResult } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  UseQueryResult,
+} from "@tanstack/react-query";
 import {
   PipelineSpec,
   ProteinToDnaSpec,
@@ -10,6 +15,7 @@ import {
   ApiBalanceResult,
   ApiJobResult,
   JobListResponse,
+  JobSummary,
   PipelineApiResult,
   ProteinToDnaApiResult,
   SingleMutationScanApiResult,
@@ -77,6 +83,50 @@ export const useSubmission = () => {
       //     specType: spec.key,
       //   }),
       // );
+    },
+  });
+};
+
+export interface JobVisibilityParams {
+  jobId: string;
+  public: boolean;
+}
+
+export const useSetJobVisibility = () => {
+  const { user } = useAuth();
+  const getToken = useAccessToken();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (params: JobVisibilityParams): Promise<JobSummary> => {
+      const token = await getToken();
+      if (!token) throw new Error("Not signed in");
+
+      const res = await fetch(getBackendUrl() + "job/" + params.jobId, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ public: params.public }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`${res.status}`);
+      }
+
+      return res.json();
+    },
+    onSuccess: (job, params) => {
+      // update cached job and job list in place (avoids refetching full job results)
+      queryClient.setQueryData<ApiJobResult>(
+        ["jobdata", params.jobId],
+        (old) => (old ? { ...old, public: job.public } : old),
+      );
+      queryClient.setQueryData<JobListResponse>(["joblist", user?.id], (old) =>
+        old ? { jobs: old.jobs.map((j) => (j.id === job.id ? job : j)) } : old,
+      );
     },
   });
 };

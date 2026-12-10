@@ -1,6 +1,15 @@
-import { Alert, Anchor, Badge, Stack, Table, Text } from "@mantine/core";
+import {
+  Alert,
+  Anchor,
+  Badge,
+  Group,
+  Stack,
+  Switch,
+  Table,
+  Text,
+} from "@mantine/core";
 import { Link } from "wouter";
-import { useJobList } from "../../api/backend.ts";
+import { useJobList, useSetJobVisibility } from "../../api/backend.ts";
 import {
   BoxedLayout,
   ErrorView,
@@ -17,6 +26,7 @@ export const JobListPage = () => {
   const qJobList = useJobList();
   const { isDesktop, screenSize } = useViewportProperties();
   const auth = useAuth();
+  const setVisibility = useSetJobVisibility();
 
   // render nothing if viewport doesn't have size to avoid flickering between mobile/desktop views
   if (screenSize.height === 0 && screenSize.width === 0) {
@@ -53,6 +63,18 @@ export const JobListPage = () => {
 
     const statusBadge = <JobStatusBadge label={job.status} hideText={true} />;
 
+    const publicSwitch = (
+      <Switch
+        checked={job.public}
+        onChange={(event) =>
+          setVisibility.mutate({
+            jobId: job.id,
+            public: event.currentTarget.checked,
+          })
+        }
+      />
+    );
+
     const createdAt = (
       <Text size={"sm"} c={"dimmed"}>
         {`${job.created_at}`.replace("T", " (").split(".")[0] + ")"}
@@ -65,6 +87,7 @@ export const JobListPage = () => {
           <Table.Td>{jobTitle}</Table.Td>
           <Table.Td>{typeBadge}</Table.Td>
           <Table.Td>{statusBadge}</Table.Td>
+          <Table.Td>{publicSwitch}</Table.Td>
           <Table.Td>{createdAt}</Table.Td>
         </Table.Tr>
       );
@@ -81,6 +104,7 @@ export const JobListPage = () => {
             <Stack>
               {statusBadge}
               {createdAt}
+              <Group>{publicSwitch} Public</Group>
             </Stack>
           </Table.Td>
         </Table.Tr>
@@ -93,6 +117,7 @@ export const JobListPage = () => {
       <Table.Th>Job Name/ID</Table.Th>
       <Table.Th>Type</Table.Th>
       <Table.Th>Status</Table.Th>
+      <Table.Th>Public</Table.Th>
       <Table.Th>Submission date</Table.Th>
     </>
   ) : (
