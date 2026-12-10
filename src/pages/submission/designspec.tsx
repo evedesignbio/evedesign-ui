@@ -28,7 +28,7 @@ import {
   SystemInstanceSpec,
   systemSpecFromSystemArray,
 } from "../../models/design.ts";
-import { SeqWithRegion } from "./sequence.tsx";
+import { SeqWithRegion } from "../../utils/region.ts";
 import { SequenceViewer } from "../../components/sequenceviewer";
 import { ellipsis, range } from "../../utils/helpers.ts";
 import { useDisclosure, useViewportSize } from "@mantine/hooks";
@@ -71,7 +71,8 @@ export interface DesignSpecProps {
   targetSeq: SeqWithRegion;
   msa: MsaResult;
   structures: object;
-  seqSearchId: string;
+  // null if the alignment was uploaded by the user rather than searched for
+  seqSearchId: string | null;
   structSearchId: string;
 }
 
@@ -207,7 +208,7 @@ const buildSpec = (
   temperatureFactor: number,
   numSweeps: number,
   initStrategy: string,
-  seqSearchId: string,
+  seqSearchId: string | null,
   structSearchId: string,
   structSearchResult: object,
   datasets: VerifiedDatasets | null,
@@ -756,7 +757,9 @@ export const DesignSpecInput = ({
           variant="default"
           component="a"
           href={url}
-          download="mmseqs_msa.a3m"
+          download={
+            seqSearchId === null ? "uploaded_msa.a3m" : "mmseqs_msa.a3m"
+          }
         >
           Download MSA
         </Button>
@@ -764,7 +767,7 @@ export const DesignSpecInput = ({
     } else {
       return null;
     }
-  }, [filteredSeqs]);
+  }, [filteredSeqs, seqSearchId]);
 
   let samplerOptions = [
     {
@@ -1090,7 +1093,10 @@ export const DesignSpecInput = ({
       </Title>
       <Card padding="lg" radius="md" withBorder>
         <Group justify="space-between" pb={"xs"}>
-          <Text>{numSeqs} homologous sequences found</Text>
+          <Text>
+            {numSeqs} homologous sequences{" "}
+            {seqSearchId === null ? "uploaded" : "found"}
+          </Text>
           <Group>
             <Button
               variant="default"
